@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FENG HUB | DLS Tournament Arena</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://js.paystack.co/v2/inline.js"></script>
+    <style>
+        body { background-color: #050505; color: #f3f4f6; font-family: sans-serif; }
+        .neon-text { color: #00ffcc; }
+        .neon-border { border-color: #00ffcc; }
+        .neon-bg { background-color: #00ffcc; }
+        .neon-shadow { box-shadow: 0 0 15px rgba(0,255,204,0.3); }
+        .hidden-section { display: none; }
+    </style>
+</head>
+<body class="p-6 md:p-12 overflow-x-hidden">
+
+    <nav class="flex justify-between items-center mb-10 border-b border-gray-800 pb-4 max-w-6xl mx-auto">
+        <div>
+            <h1 class="text-2xl font-black tracking-widest text-white">FENG <span class="neon-text">HUB</span></h1>
+            <p class="text-[10px] tracking-widest text-gray-500 uppercase">DLS Tournament Arena</p>
+        </div>
+        <div class="flex gap-4">
+            <button onclick="switchTab('profile')" id="btn-profile" class="neon-text border-b-2 neon-border pb-1 text-sm font-bold tracking-widest uppercase transition-all">Profile</button>
+            <button onclick="switchTab('bracket')" id="btn-bracket" class="text-gray-500 hover:text-white pb-1 text-sm font-bold tracking-widest uppercase transition-all">Live Bracket</button>
+        </div>
+    </nav>
+
+    <div id="section-profile" class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 fade-in">
+        
+        <div class="lg:col-span-1 space-y-6">
+            
+            <div class="bg-[#121212] border border-gray-800 rounded-xl p-6 text-center shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 neon-bg"></div>
+                <div class="text-6xl mb-4">🔴⚽</div>
+                <h2 class="text-2xl font-bold text-white mb-1">Tobi</h2>
+                <p class="neon-text text-xs font-bold uppercase tracking-widest mb-4">Elite Division</p>
+                <div class="bg-black border border-gray-800 rounded p-2">
+                    <p class="text-xs text-gray-400 uppercase">Squad Name</p>
+                    <p class="text-sm font-bold text-white">North London Reds</p>
+                </div>
+            </div>
+
+            <div class="bg-[#121212] border border-gray-800 p-6 rounded-xl shadow-2xl text-center">
+                <h3 class="text-white font-bold text-xl mb-2 uppercase tracking-wider">Sunday Night Clash</h3>
+                <p class="text-gray-400 text-sm mb-6">Entry Fee: <span class="neon-text font-mono font-bold">₦1,000</span></p>
+                
+                <button onclick="payWithPaystack()" class="w-full neon-bg text-black font-black uppercase tracking-widest py-4 rounded hover:bg-teal-400 transition-colors neon-shadow">
+                    Join Tournament (Pay)
+                </button>
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-4">Secured by Paystack</p>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-6">
+            <div class="bg-[#121212] border border-gray-800 rounded-xl p-6 shadow-2xl">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-sm font-bold text-gray-500 uppercase tracking-widest">Tactical Setup</h3>
+                    <span class="text-xs bg-gray-800 text-white px-3 py-1 rounded">4-3-3 Attack</span>
+                </div>
+                
+                <div class="bg-black border border-gray-800 rounded-lg p-6 h-48 flex items-center justify-center border-dashed">
+                    <div class="text-center">
+                        <p class="text-xs text-gray-500 mb-3 uppercase tracking-widest">Featured Starters</p>
+                        <div class="flex justify-center gap-4">
+                            <div class="bg-[#121212] border border-gray-700 px-4 py-2 rounded shadow-lg text-sm font-bold text-white">B. Saka (94)</div>
+                            <div class="bg-[#121212] border border-gray-700 px-4 py-2 rounded shadow-lg text-sm font-bold text-white">M. Ødegaard (92)</div>
+                            <div class="bg-[#121212] border border-gray-700 px-4 py-2 rounded shadow-lg text-sm font-bold text-white">W. Saliba (90)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="section-bracket" class="hidden-section max-w-6xl mx-auto">
+        <div class="bg-[#121212] border border-gray-800 rounded-xl p-8 mb-10 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 neon-bg opacity-5 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center">
+                <div>
+                    <p class="neon-text text-xs font-bold uppercase tracking-widest mb-2">LIVE - Quarter Finals</p>
+                    <h2 class="text-3xl font-black text-white mb-2 uppercase">Sunday Night DLS Clash Vol. 4</h2>
+                    <p class="text-sm text-gray-400">Winner takes ₦15,000. Second place ₦5,000.</p>
+                </div>
+                <div class="mt-6 md:mt-0 text-right">
+                    <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Total Prize Pool</p>
+                    <p class="text-4xl font-mono text-white font-bold">₦32,000</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full overflow-x-auto pb-10">
+            <div class="min-w-[800px] flex justify-between gap-12">
+                
+                <div class="flex-1 space-y-8">
+                    <h3 class="text-center text-xs font-bold text-gray-500 uppercase tracking-widest mb-6">Quarter-Finals</h3>
+                    
+                    <div class="bg-black border neon-border rounded-lg p-1 relative shadow-[0_0_15px_rgba(0,255,204,0.15)]">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 neon-bg text-black text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-widest">Playing Now</div>
+                        <div class="flex justify-between items-center p-3 border-b border-gray-900">
+                            <span class="text-sm font-bold text-white">Tobi</span>
+                            <span class="font-mono text-sm text-gray-500">-</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3">
+                            <span class="text-sm font-bold text-white">DLS_King</span>
+                            <span class="font-mono text-sm text-gray-500">-</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#0a0a0a] border border-gray-800 rounded-lg p-1 opacity-70">
+                        <div class="flex justify-between items-center p-3 border-b border-gray-900">
+                            <span class="text-sm text-gray-400">LagosBaller</span>
+                            <span class="font-mono text-xs text-gray-600">TBD</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3">
+                            <span class="text-sm text-gray-400">Ninja_99</span>
+                            <span class="font-mono text-xs text-gray-600">TBD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-around py-12">
+                    <h3 class="text-center text-xs font-bold text-gray-500 uppercase tracking-widest mb-6 -mt-16">Semi-Finals</h3>
+                    <div class="bg-[#0a0a0a] border border-gray-800 rounded-lg p-1 opacity-50 border-dashed">
+                        <div class="flex justify-between items-center p-3 border-b border-gray-900">
+                            <span class="text-xs italic text-gray-600">Winner of QF 1</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3">
+                            <span class="text-xs italic text-gray-600">Winner of QF 2</span>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab Switching Logic
+        function switchTab(tabName) {
+            const profileSec = document.getElementById('section-profile');
+            const bracketSec = document.getElementById('section-bracket');
+            const btnProfile = document.getElementById('btn-profile');
+            const btnBracket = document.getElementById('btn-bracket');
+
+            if(tabName === 'profile') {
+                profileSec.style.display = 'grid';
+                bracketSec.style.display = 'none';
+                
+                btnProfile.className = "neon-text border-b-2 neon-border pb-1 text-sm font-bold tracking-widest uppercase transition-all";
+                btnBracket.className = "text-gray-500 hover:text-white pb-1 text-sm font-bold tracking-widest uppercase transition-all";
+            } else {
+                profileSec.style.display = 'none';
+                bracketSec.style.display = 'block';
+                
+                btnBracket.className = "neon-text border-b-2 neon-border pb-1 text-sm font-bold tracking-widest uppercase transition-all";
+                btnProfile.className = "text-gray-500 hover:text-white pb-1 text-sm font-bold tracking-widest uppercase transition-all";
+            }
+        }
+
+        // Paystack Payment Logic
+        function payWithPaystack() {
+            const paystack = new PaystackPop();
+            paystack.newTransaction({
+                key: 'pk_test_YOUR_PAYSTACK_PUBLIC_KEY', // <-- Put your real Test or Live public key here later
+                email: 'player@dlshub.com',
+                amount: 1000 * 100, // Paystack calculates in Kobo (1000 Naira * 100)
+                currency: 'NGN',
+                onSuccess: (transaction) => {
+                    alert(`Payment Successful! You are officially in the tournament. Reference: ${transaction.reference}`);
+                    // Automatically switch the user to the Live Bracket once payment clears
+                    switchTab('bracket');
+                },
+                onCancel: () => {
+                    alert("Payment window closed. You have not joined the tournament.");
+                }
+            });
+        }
+    </script>
+</body>
+</html>
